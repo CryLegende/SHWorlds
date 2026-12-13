@@ -36,7 +36,7 @@ worlds:
     generator: SHWorlds:vide
 ```
 
-`SHWorlds` sans preset prend celui du fichier du monde. Un monde neuf en `vide` ou `plat` est créé avec le relief le plus léger (FLAT) : ses chunks vides se génèrent environ huit fois plus vite qu'avec le relief normal.
+`SHWorlds` sans preset prend celui du fichier du monde. Un monde neuf en `vide` ou `plat` est créé avec le relief le plus léger (FLAT) : ses chunks vides se génèrent environ huit fois plus vite qu'avec le relief normal. `type: NORMAL` garde le ciel d'un monde normal (il s'assombrit sous la couche 63).
 
 ## Un monde
 

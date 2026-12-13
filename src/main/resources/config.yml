@@ -37,7 +37,9 @@
 # facultatives : une option absente n'est pas touchée, le monde garde ce qu'il a enregistré.
 #   preset: vide              Générateur des chunks neufs, un preset de « presets » ci-dessous (vide par défaut).
 #   environnement: NORMAL     NORMAL, NETHER ou THE_END : ciel, lumière et règles de la dimension (NORMAL par défaut).
-#   type: NORMAL              Relief des presets vanilla : NORMAL, FLAT, LARGE_BIOMES ou AMPLIFIED (NORMAL par défaut).
+#   type: NORMAL              Relief : NORMAL, FLAT, LARGE_BIOMES ou AMPLIFIED. Presets vanilla : NORMAL par défaut.
+#                             Presets vide et plat : FLAT par défaut, huit fois moins coûteux ; NORMAL y garde le ciel
+#                             d'un monde normal, qui s'assombrit sous la couche 63.
 #   graine: 4617150093984333  Graine du monde (tirée au hasard par défaut).
 #   structures: false         Villages, temples… des presets vanilla (false par défaut).
 #                             L'environnement, le type, la graine et les structures sont fixés à la création du monde :
