@@ -1,0 +1,99 @@
+# SHWorlds
+#
+# Les mondes du serveur en plus du monde principal. Chaque monde est décrit par un fichier mondes/<nom>.yml et chargé au
+# démarrage, avant les plugins qui s'en servent. Les générateurs de SHWorlds (presets ci-dessous) servent aussi au monde
+# principal, par bukkit.yml :
+#   worlds:
+#     spawn:
+#       generator: SHWorlds:vide
+# « SHWorlds » sans preset prend celui du fichier du monde (vide s'il n'en a pas). Les mondes de SuperiorSkyblock2 sont
+# créés par lui : ils ne se déclarent pas ici.
+#
+# Commandes (la console peut les utiliser) :
+#   /shworlds list                  Les mondes : déclarés, chargés, preset, joueurs et chunks chargés.
+#   /shworlds info <monde>          Fiche d'un monde : fichier, preset, dossier, règles appliquées, joueurs, entités.
+#   /shworlds tp <monde> [joueur]   Téléporte au point d'apparition du monde (soi-même, ou le joueur nommé ; la console
+#                                   doit nommer un joueur).
+#   /shworlds load <monde>          Charge tout de suite un monde déclaré qui ne l'est pas (charger: false, ou fichier
+#                                   ajouté pendant que le serveur tourne).
+#   /shworlds reload                Relit config.yml, messages.yml et les fichiers de mondes. Un fichier invalide ne
+#                                   change rien : le message donne le fichier et l'erreur. Charge les mondes nouveaux
+#                                   (charger: true) et réapplique les règles des mondes chargés. Ne décharge jamais un
+#                                   monde : un monde retiré du dossier reste chargé jusqu'au prochain démarrage. Le
+#                                   preset, l'environnement, le type, la graine et les structures d'un monde déjà chargé
+#                                   demandent un redémarrage ; le message nomme les mondes concernés.
+#
+# Permissions :
+#   shworlds.admin                  Toutes les sous-commandes de /shworlds (op).
+#   shworlds.admin.list             /shworlds list (op).
+#   shworlds.admin.info             /shworlds info (op).
+#   shworlds.admin.tp               /shworlds tp (op).
+#   shworlds.admin.load             /shworlds load (op).
+#   shworlds.admin.reload           /shworlds reload (op).
+#   shworlds.bypass.modedejeu       Garde son mode de jeu dans un monde qui en impose un (op).
+#
+# Fichier d'un monde : plugins/SHWorlds/mondes/<nom>.yml, <nom> étant le nom du monde, majuscules comprises. Son dossier
+# est <level-name>/dimensions/minecraft/<nom en minuscules>/ ; il est créé au premier chargement. Toutes les options sont
+# facultatives : une option absente n'est pas touchée, le monde garde ce qu'il a enregistré.
+#   preset: vide              Générateur des chunks neufs, un preset de « presets » ci-dessous (vide par défaut).
+#   environnement: NORMAL     NORMAL, NETHER ou THE_END : ciel, lumière et règles de la dimension (NORMAL par défaut).
+#   type: NORMAL              Relief des presets vanilla : NORMAL, FLAT, LARGE_BIOMES ou AMPLIFIED (NORMAL par défaut).
+#   graine: 4617150093984333  Graine du monde (tirée au hasard par défaut).
+#   structures: false         Villages, temples… des presets vanilla (false par défaut).
+#                             L'environnement, le type, la graine et les structures sont fixés à la création du monde :
+#                             un monde qui existe garde ceux qu'il a enregistrés.
+#   charger: true             Chargé au démarrage (true par défaut). false : déclaré, chargé par /shworlds load.
+#   difficulte: NORMAL        PEACEFUL, EASY, NORMAL ou HARD.
+#   pvp: true                 Les joueurs peuvent se blesser entre eux (règle du jeu pvp).
+#   apparitions:              Apparition naturelle des créatures. Les cages à monstres, les œufs et les plugins en font
+#     monstres: false         toujours apparaître. Les deux à false : la règle spawn_mobs est coupée, rien n'apparaît
+#     animaux: false          de soi-même et le serveur ne cherche plus où faire apparaître quoi que ce soit.
+#   regles:                   Règles du jeu, par leur nom (celui de /gamerule), appliquées à chaque chargement.
+#     random_tick_speed: 3
+#   mode-de-jeu: SURVIVAL     Mode de jeu donné en entrant dans le monde et à la connexion dans ce monde : SURVIVAL,
+#                             CREATIVE, ADVENTURE ou SPECTATOR.
+#   point-d-apparition:       Point d'apparition du monde (/shworlds tp et les plugins qui le demandent). Par défaut,
+#     x: 0.5                  celui enregistré dans le monde.
+#     y: 65
+#     z: 0.5
+#     yaw: 0
+#     pitch: 0
+# Le monde principal (level-name de server.properties) est créé par le serveur : son fichier ne règle que difficulte,
+# pvp, apparitions, regles, mode-de-jeu et point-d-apparition. Son générateur se choisit dans bukkit.yml (voir plus haut).
+# Un plugin peut déclarer un monde en déposant son fichier dans mondes/ : il est chargé au démarrage suivant, ou tout de
+# suite par /shworlds reload.
+#
+# Les textes sont dans messages.yml.
+
+# Presets de génération, nommés par « preset » dans les fichiers de mondes et par bukkit.yml (generator:
+# SHWorlds:<preset>). Un preset ne change que les chunks neufs : les chunks déjà générés d'un monde ne bougent jamais.
+#   type: vide      Aucun bloc. Aucune étape de génération ne tourne (relief, surface, grottes, décorations, structures,
+#                   créatures) : le chunk vide est rendu sans calcul, sur plusieurs fils à la fois.
+#     biome         Biome de tout le monde (identifiant du jeu). the_void : ciel du vide, ni pluie ni neige.
+#   type: plat      Des couches de blocs posées depuis le bas du monde, rien d'autre.
+#     biome         Biome de tout le monde.
+#     couches       Du bas vers le haut : bloc (identifiant du jeu, avec ses états si besoin : « oak_log[axis=x] ») et
+#                   epaisseur (en blocs).
+#   type: vanilla   Génération du jeu (relief, biomes, grottes…), selon le type, la graine et les structures du monde.
+#     grottes       Grottes et ravins (true par défaut).
+#     decorations   Arbres, fleurs, minerais, lacs… (true par défaut).
+#     creatures     Animaux posés à la génération des chunks (true par défaut).
+presets:
+  vide:
+    type: vide
+    biome: the_void
+  plat:
+    type: plat
+    biome: plains
+    couches:
+      - bloc: bedrock
+        epaisseur: 1
+      - bloc: dirt
+        epaisseur: 2
+      - bloc: grass_block
+        epaisseur: 1
+  evenement:
+    type: vanilla
+    grottes: true
+    decorations: true
+    creatures: true

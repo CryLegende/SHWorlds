@@ -1,0 +1,87 @@
+# Textes de SHWorlds. Codes couleur avec & (et &#rrggbb). Un texte vide ("") n'est pas envoyé.
+
+# Mots insérés dans les textes ci-dessous.
+mots:
+  oui: "oui"
+  non: "non"
+  # Valeur que le fichier du monde ne règle pas : le monde garde la sienne.
+  non-regle: "celle du monde"
+  # Graine tirée au hasard à la création.
+  hasard: "au hasard"
+  # Monde chargé sans fichier dans mondes/ : le monde principal, ou un monde créé par un autre plugin.
+  sans-fichier: "sans fichier"
+  # Monde principal sans générateur dans bukkit.yml : le jeu génère ses chunks.
+  jeu: "celui du jeu"
+
+# /shworlds
+commande:
+  # {liste} : les sous-commandes permises à celui qui tape la commande
+  usage: "&7&l« &e&lSH &8&l» &7Utilisation : &e/shworlds {liste}"
+  permission: "&7&l« &c&lSH &8&l» &7Vous n'avez &cpas la permission&7."
+  monde-inconnu: "&7&l« &c&lSH &8&l» &7Aucun monde &c{monde}&7, ni chargé ni déclaré dans mondes/."
+  joueur-inconnu: "&7&l« &c&lSH &8&l» &7Joueur &c{joueur} &7introuvable."
+  console-joueur: "&7&l« &c&lSH &8&l» &7Depuis la console, nommez le &cjoueur &7à téléporter."
+
+# /shworlds list
+liste:
+  # {nombre} : mondes affichés
+  titre: "&7&l« &e&lSH &8&l» &7Mondes (&e{nombre}&7) :"
+  # {monde}, {preset}, {joueurs}, {chunks}
+  charge: " &8• &e{monde} &7({preset}) : &e{joueurs} &7joueur(s), &e{chunks} &7chunk(s) chargé(s)"
+  # {monde}, {preset}
+  non-charge: " &8• &7{monde} ({preset}) : &cnon chargé"
+
+# /shworlds info <monde>
+info:
+  titre: "&7&l« &e&lSH &8&l» &7Monde &e{monde} &7:"
+  # {fichier} : chemin du fichier, ou le mot sans-fichier
+  fichier: " &8• &7Fichier : &e{fichier}"
+  dossier: " &8• &7Dossier : &e{dossier}"
+  # {preset}, {environnement}, {graine}
+  generation: " &8• &7Preset &e{preset}&7, environnement &e{environnement}&7, graine &e{graine}"
+  # {joueurs}, {chunks}, {entites}
+  charge: " &8• &7Chargé : &e{joueurs} &7joueur(s), &e{chunks} &7chunk(s), &e{entites} &7entité(s)"
+  non-charge: " &8• &7État : &cnon chargé &7(/shworlds load)"
+  # {difficulte}, {pvp}, {apparitions} (règle spawn_mobs), {monstres} (règle spawn_monsters)
+  regles: " &8• &7Difficulté &e{difficulte}&7, PvP &e{pvp}&7, apparitions &e{apparitions}&7, monstres &e{monstres}"
+  # {mode}
+  mode-de-jeu: " &8• &7Mode de jeu en entrant : &e{mode}"
+  # {x}, {y}, {z}
+  apparition: " &8• &7Point d'apparition : &e{x} {y} {z}"
+
+# /shworlds tp <monde> [joueur]
+tp:
+  # {monde}
+  fait: "&7&l« &a&lSH &8&l» &7Téléporté dans &a{monde}&7."
+  # {joueur}, {monde}
+  autre: "&7&l« &a&lSH &8&l» &a{joueur} &7téléporté dans &a{monde}&7."
+  # {monde}
+  echec: "&7&l« &c&lSH &8&l» &7La téléportation dans &c{monde} &7a été refusée."
+  non-charge: "&7&l« &c&lSH &8&l» &c{monde} &7n'est pas chargé : &c/shworlds load {monde}&7."
+
+# /shworlds load <monde>
+chargement:
+  # {monde}
+  deja: "&7&l« &e&lSH &8&l» &e{monde} &7est déjà chargé."
+  non-declare: "&7&l« &c&lSH &8&l» &c{monde} &7n'a pas de fichier dans &cmondes/&7."
+  # {monde}, {ms} : durée du chargement
+  fait: "&7&l« &a&lSH &8&l» &a{monde} &7chargé en &a{ms} ms&7."
+  # {monde}, {erreur}
+  echec: "&7&l« &c&lSH &8&l» &c{monde} &7n'a pas pu être chargé : &c{erreur}"
+
+# /shworlds reload
+rechargement:
+  # {mondes} : nombre de mondes déclarés
+  fait: "&7&l« &a&lSH &8&l» &7SHWorlds &arechargé &7: &a{mondes} &7monde(s) déclaré(s)."
+  # {fichier}, {erreur}
+  erreur: "&7&l« &c&lSH &8&l» &c{fichier} &7invalide, rien n'a changé : &c{erreur}"
+  # {mondes} : noms des mondes chargés par ce rechargement
+  charges: "&7&l« &a&lSH &8&l» &7Chargé(s) : &a{mondes}&7."
+  # {mondes} : mondes dont le preset, l'environnement, le type, la graine ou les structures ont changé
+  redemarrage: "&7&l« &6&lSH &8&l» &7Au prochain démarrage seulement (preset, environnement, type, graine ou structures) : &6{mondes}&7."
+  # {mondes} : mondes chargés qui n'ont plus de fichier
+  retires: "&7&l« &6&lSH &8&l» &7Plus de fichier pour &6{mondes} &7: chargé(s) jusqu'au prochain démarrage."
+  # Fichier de monde ou preset refusé (le monde garde ses réglages d'avant). {fichier}, {erreur}
+  refuse: "&7&l« &c&lSH &8&l» &c{fichier} &7refusé : &c{erreur}"
+  # Valeur de règle fausse, ignorée (le monde se charge sans elle). {fichier}, {erreur}
+  ignore: "&7&l« &6&lSH &8&l» &6{fichier} &7: {erreur} &6(ignoré)"

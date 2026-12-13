@@ -1,0 +1,43 @@
+name: SHWorlds
+version: '${project.version}'
+main: org.Cry_Legende.sHWorlds.SHWorlds
+api-version: '1.21'
+author: Cry_Legende
+description: "Les mondes du serveur : chargés au démarrage avec leurs règles, et des générateurs légers (vide, plat, vanilla réglable)."
+# Avant les mondes : bukkit.yml peut nommer ses générateurs pour le monde principal, et les autres mondes existent avant
+# que les plugins qui s'en servent ne démarrent.
+load: STARTUP
+
+commands:
+  shworlds:
+    description: Administration des mondes.
+    usage: /<command> <list|info|tp|load|reload>
+
+permissions:
+  shworlds.admin:
+    description: Toutes les sous-commandes de /shworlds.
+    default: op
+    children:
+      shworlds.admin.list: true
+      shworlds.admin.info: true
+      shworlds.admin.tp: true
+      shworlds.admin.load: true
+      shworlds.admin.reload: true
+  shworlds.admin.list:
+    description: Voir les mondes déclarés et chargés (/shworlds list).
+    default: op
+  shworlds.admin.info:
+    description: Voir la fiche d'un monde (/shworlds info).
+    default: op
+  shworlds.admin.tp:
+    description: Se téléporter, ou téléporter un joueur, au point d'apparition d'un monde (/shworlds tp).
+    default: op
+  shworlds.admin.load:
+    description: Charger un monde déclaré qui ne l'est pas (/shworlds load).
+    default: op
+  shworlds.admin.reload:
+    description: Relire les fichiers de SHWorlds et charger les mondes nouveaux (/shworlds reload).
+    default: op
+  shworlds.bypass.modedejeu:
+    description: Garder son mode de jeu dans un monde qui en impose un.
+    default: op
