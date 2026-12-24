@@ -2,7 +2,6 @@ package org.Cry_Legende.sHWorlds;
 
 import io.papermc.paper.registry.RegistryAccess;
 import io.papermc.paper.registry.RegistryKey;
-import org.bukkit.Bukkit;
 import org.bukkit.GameRule;
 import org.bukkit.GameRules;
 import org.bukkit.Location;
@@ -11,16 +10,19 @@ import org.bukkit.World;
 import org.bukkit.entity.SpawnCategory;
 
 import java.util.ArrayList;
+import java.util.EnumSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 
 /** Applique à un monde chargé les règles de son fichier. Sur le fil principal. */
 final class Regles {
 
-    /** Les créatures qui ne sont pas des monstres : celles que coupe « animaux: false ». */
-    private static final List<SpawnCategory> ANIMAUX = List.of(SpawnCategory.ANIMAL, SpawnCategory.WATER_ANIMAL,
-            SpawnCategory.WATER_AMBIENT, SpawnCategory.WATER_UNDERGROUND_CREATURE, SpawnCategory.AXOLOTL,
-            SpawnCategory.AMBIENT);
+    /**
+     * Les créatures qui ne sont pas des monstres : celles que coupe « animaux: false ». MISC (villageois, golems…) n'apparaît
+     * jamais de soi-même, le serveur n'y accepte aucune limite.
+     */
+    private static final Set<SpawnCategory> ANIMAUX = EnumSet.complementOf(EnumSet.of(SpawnCategory.MONSTER, SpawnCategory.MISC));
 
     private Regles() {
     }
@@ -47,12 +49,9 @@ final class Regles {
             if (quelqueChose) {
                 changer(monde, GameRules.SPAWN_MONSTERS, apparitions.monstres());
             }
-            // 0 coupe une catégorie ; sinon la cadence du serveur (bukkit.yml, ticks-per)
+            // 0 : le serveur ne cherche plus où faire apparaître la catégorie ; -1 : la limite de sa configuration
             for (SpawnCategory categorie : ANIMAUX) {
-                int cadence = apparitions.animaux() ? Bukkit.getTicksPerSpawns(categorie) : 0;
-                if (monde.getTicksPerSpawns(categorie) != cadence) {
-                    monde.setTicksPerSpawns(categorie, cadence);
-                }
+                monde.setSpawnLimit(categorie, apparitions.animaux() ? -1 : 0);
             }
         }
         Monde.Point point = reglages.apparition();
