@@ -23,8 +23,6 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
 import java.util.stream.Stream;
 
 public final class SHWorlds extends JavaPlugin {
@@ -42,8 +40,6 @@ public final class SHWorlds extends JavaPlugin {
         }
     }
 
-    private static final Pattern POSITION_YAML = Pattern.compile("line (\\d+), column (\\d+)");
-
     private volatile Etat etat = new Etat(Map.of(), Map.of(), Map.of(), Map.of());
     private volatile Textes textes;
     /** Vrai une fois les mondes du démarrage chargés (ou lancés au chargement à chaud). */
@@ -57,13 +53,13 @@ public final class SHWorlds extends JavaPlugin {
         try {
             config = FichierConfig.charger(this, "config.yml", "presets");
         } catch (IOException | InvalidConfigurationException e) {
-            getLogger().severe("config.yml invalide, presets du jar utilisés : " + e.getMessage());
+            getLogger().severe("config.yml invalide, presets du jar utilisés : " + raison(e));
             config = valeursDuJar("config.yml");
         }
         try {
             messages = FichierConfig.charger(this, "messages.yml");
         } catch (IOException | InvalidConfigurationException e) {
-            getLogger().severe("messages.yml invalide, textes du jar utilisés : " + e.getMessage());
+            getLogger().severe("messages.yml invalide, textes du jar utilisés : " + raison(e));
             messages = valeursDuJar("messages.yml");
         }
         this.textes = new Textes(messages);
@@ -255,9 +251,7 @@ public final class SHWorlds extends JavaPlugin {
                 if (!nom.matches("[A-Za-z0-9_.-]+")) {
                     throw new IllegalArgumentException("nom de monde : lettres, chiffres, _ . - seulement");
                 }
-                YamlConfiguration yaml = new YamlConfiguration();
-                yaml.loadFromString(Files.readString(fichier, StandardCharsets.UTF_8));
-                Monde monde = Monde.lire(nom, yaml);
+                Monde monde = Monde.lire(nom, FichierConfig.lire(fichier));
                 if (!presets.containsKey(monde.preset().toLowerCase(Locale.ROOT))) {
                     throw new IllegalArgumentException("preset « " + monde.preset() + " » absent de config.yml");
                 }
@@ -295,27 +289,10 @@ public final class SHWorlds extends JavaPlugin {
         return !mondes.isEmpty() && mondes.getFirst().getName().equalsIgnoreCase(nom);
     }
 
-    /** Le message d'une erreur sur une ligne ; une faute de YAML se résume à sa position et à ce qui était attendu. */
-    static String raison(Throwable e) {
-        String message = e.getMessage();
-        if (message == null || message.isBlank()) {
-            return e.getClass().getSimpleName();
-        }
-        if (!message.contains("\n")) {
-            return message;
-        }
-        String position = null;
-        StringBuilder quoi = new StringBuilder();
-        for (String ligne : message.split("\\R")) {
-            String l = ligne.strip();
-            Matcher m = POSITION_YAML.matcher(l);
-            if (l.startsWith("in ") && m.find()) {
-                position = "ligne " + m.group(1) + ", colonne " + m.group(2);
-            } else if (!l.isEmpty() && !ligne.startsWith(" ") && !l.equals("^")) {
-                quoi.append(quoi.isEmpty() ? "" : " ").append(l);
-            }
-        }
-        return (position != null ? position + " : " : "") + quoi;
+    /** Ce qui ne va pas, sans le nom du fichier : la phrase qui l'entoure le donne déjà. */
+    static String raison(Exception e) {
+        String message = (e.getCause() instanceof InvalidConfigurationException sansNom ? sansNom : e).getMessage();
+        return message == null || message.isBlank() ? e.getClass().getSimpleName() : message;
     }
 
     // ---- accès ----

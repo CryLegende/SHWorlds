@@ -1,5 +1,6 @@
 package org.Cry_Legende.sHWorlds;
 
+import org.Cry_Legende.socle.FichierConfig;
 import org.bukkit.Difficulty;
 import org.bukkit.GameMode;
 import org.bukkit.World;
@@ -7,10 +8,13 @@ import org.bukkit.WorldType;
 import org.bukkit.configuration.InvalidConfigurationException;
 import org.bukkit.configuration.file.YamlConfiguration;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.io.TempDir;
 
 import java.io.IOException;
 import java.io.InputStream;
 import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -165,11 +169,10 @@ class LectureTest {
     }
 
     @Test
-    void fauteDeYamlSurUneLigne() {
-        InvalidConfigurationException e = assertThrows(InvalidConfigurationException.class,
-                () -> yaml("preset: evenement\n  graine: [\n"));
-        String raison = SHWorlds.raison(e);
-        assertFalse(raison.contains("\n"), raison);
-        assertTrue(raison.startsWith("ligne 2, colonne 3 : "), raison);
+    void fauteDeYamlSurUneLigne(@TempDir Path dossier) throws IOException {
+        Path fichier = Files.writeString(dossier.resolve("noel.yml"), "preset: evenement\n  graine: [\n");
+        String raison = SHWorlds.raison(assertThrows(InvalidConfigurationException.class, () -> FichierConfig.lire(fichier)));
+        assertFalse(raison.contains("\n") || raison.contains("noel.yml"), raison);
+        assertTrue(raison.startsWith("ligne 2"), raison);
     }
 }
