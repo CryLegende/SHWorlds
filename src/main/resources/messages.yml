@@ -1,4 +1,4 @@
-# Textes de SHWorlds. Codes couleur avec & (et &#rrggbb). Un texte vide ("") n'est pas envoyé.
+# Textes de SHWorlds. Couleurs avec & et &#RRVVBB. Un texte vide ("") n'est pas envoyé.
 
 # Mots insérés dans les textes ci-dessous.
 mots:
@@ -83,5 +83,5 @@ rechargement:
   retires: "&7&l« &6&lSH &8&l» &7Plus de fichier pour &6{mondes} &7: chargé(s) jusqu'au prochain démarrage."
   # Fichier de monde ou preset refusé (le monde garde ses réglages d'avant). {fichier}, {erreur}
   refuse: "&7&l« &c&lSH &8&l» &c{fichier} &7refusé : &c{erreur}"
-  # Valeur de règle fausse, ignorée (le monde se charge sans elle). {fichier}, {erreur}
+  # Option inconnue ou valeur de règle fausse, ignorée (le monde se charge sans elle). {fichier}, {erreur}
   ignore: "&7&l« &6&lSH &8&l» &6{fichier} &7: {erreur} &6(ignoré)"

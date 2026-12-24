@@ -133,6 +133,22 @@ class LectureTest {
         assertEquals(5, m.avertissements().size());
     }
 
+    /** Une option mal écrite ne passe pas en silence ; les règles du jeu, elles, sont contrôlées par le jeu. */
+    @Test
+    void optionInconnueSignalee() throws InvalidConfigurationException {
+        Monde m = Monde.lire("a", yaml("""
+                difficultee: EASY
+                apparitions:
+                  monstre: false
+                regles:
+                  random_tick_speed: 3
+                  une_regle_du_futur: true
+                """));
+        assertEquals(List.of("option « difficultee » inconnue", "option « apparitions.monstre » inconnue"), m.avertissements());
+        assertNull(m.difficulte());
+        assertEquals("true", m.regles().get("une_regle_du_futur"));
+    }
+
     @Test
     void apparitionsPartielles() throws InvalidConfigurationException {
         assertEquals(new Monde.Apparitions(true, false), Monde.lire("a", yaml("apparitions:\n  animaux: false"))

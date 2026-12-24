@@ -34,7 +34,8 @@
 #
 # Fichier d'un monde : plugins/SHWorlds/mondes/<nom>.yml, <nom> étant le nom du monde, majuscules comprises. Son dossier
 # est <level-name>/dimensions/minecraft/<nom en minuscules>/ ; il est créé au premier chargement. Toutes les options sont
-# facultatives : une option absente n'est pas touchée, le monde garde ce qu'il a enregistré.
+# facultatives : une option absente n'est pas touchée, le monde garde ce qu'il a enregistré. Une option mal écrite est dite
+# dans la console, et à qui tape /shworlds reload.
 #   preset: vide              Générateur des chunks neufs, un preset de « presets » ci-dessous (vide par défaut).
 #   environnement: NORMAL     NORMAL, NETHER ou THE_END : ciel, lumière et règles de la dimension (NORMAL par défaut).
 #   type: NORMAL              Relief : NORMAL, FLAT, LARGE_BIOMES ou AMPLIFIED. Presets vanilla : NORMAL par défaut.

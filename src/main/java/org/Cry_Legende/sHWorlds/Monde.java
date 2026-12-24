@@ -13,13 +13,14 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
+import java.util.Set;
 import java.util.stream.Collectors;
 
 /**
  * Un monde déclaré par son fichier {@code mondes/<nom>.yml}. Une valeur null est une option absente : le monde garde ce
  * qu'il a enregistré.
  *
- * @param avertissements valeurs de règles fausses, ignorées (le monde se charge sans elles)
+ * @param avertissements options inconnues et valeurs de règles fausses, ignorées (le monde se charge sans elles)
  */
 record Monde(String nom, String preset, World.Environment environnement, WorldType type, Long graine,
              boolean structures, boolean charger, Difficulty difficulte, Boolean pvp, Apparitions apparitions,
@@ -33,6 +34,12 @@ record Monde(String nom, String preset, World.Environment environnement, WorldTy
     }
 
     static final String PRESET_PAR_DEFAUT = "vide";
+
+    /** Les options d'un fichier de monde ; les clés de « regles » sont celles du jeu, contrôlées quand elles sont posées. */
+    private static final Set<String> OPTIONS = Set.of("preset", "environnement", "type", "graine", "structures", "charger",
+            "difficulte", "pvp", "apparitions", "apparitions.monstres", "apparitions.animaux", "regles", "mode-de-jeu",
+            "point-d-apparition", "point-d-apparition.x", "point-d-apparition.y", "point-d-apparition.z",
+            "point-d-apparition.yaw", "point-d-apparition.pitch");
 
     /**
      * Lit le fichier d'un monde. Une valeur fausse de génération (preset, environnement, type, graine, structures,
@@ -66,6 +73,11 @@ record Monde(String nom, String preset, World.Environment environnement, WorldTy
         boolean charger = booleen(fichier, "charger", true);
 
         List<String> avertissements = new ArrayList<>();
+        for (String cle : fichier.getKeys(true)) {
+            if (!OPTIONS.contains(cle) && !cle.startsWith("regles.")) {
+                avertissements.add("option « " + cle + " » inconnue");
+            }
+        }
         Difficulty difficulte = null;
         if (fichier.contains("difficulte")) {
             try {
@@ -119,15 +131,10 @@ record Monde(String nom, String preset, World.Environment environnement, WorldTy
         Point point = null;
         ConfigurationSection sectionPoint = fichier.getConfigurationSection("point-d-apparition");
         if (sectionPoint != null) {
-            if (sectionPoint.isDouble("x") || sectionPoint.isInt("x")) {
-                if ((sectionPoint.isDouble("y") || sectionPoint.isInt("y"))
-                        && (sectionPoint.isDouble("z") || sectionPoint.isInt("z"))) {
-                    point = new Point(sectionPoint.getDouble("x"), sectionPoint.getDouble("y"),
-                            sectionPoint.getDouble("z"), (float) sectionPoint.getDouble("yaw", 0),
-                            (float) sectionPoint.getDouble("pitch", 0));
-                } else {
-                    avertissements.add("point-d-apparition : x, y et z en nombres");
-                }
+            if (sectionPoint.get("x") instanceof Number x && sectionPoint.get("y") instanceof Number y
+                    && sectionPoint.get("z") instanceof Number z) {
+                point = new Point(x.doubleValue(), y.doubleValue(), z.doubleValue(),
+                        (float) sectionPoint.getDouble("yaw", 0), (float) sectionPoint.getDouble("pitch", 0));
             } else {
                 avertissements.add("point-d-apparition : x, y et z en nombres");
             }
