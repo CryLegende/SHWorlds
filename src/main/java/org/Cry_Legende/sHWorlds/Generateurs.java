@@ -1,11 +1,9 @@
 package org.Cry_Legende.sHWorlds;
 
-import io.papermc.paper.registry.RegistryAccess;
-import io.papermc.paper.registry.RegistryKey;
+import org.Cry_Legende.socle.NomsJeu;
 import org.bukkit.Bukkit;
 import org.bukkit.HeightMap;
 import org.bukkit.Location;
-import org.bukkit.NamespacedKey;
 import org.bukkit.World;
 import org.bukkit.block.Biome;
 import org.bukkit.block.data.BlockData;
@@ -46,8 +44,7 @@ final class Generateurs {
     }
 
     static Biome biome(String identifiant) {
-        NamespacedKey cle = NamespacedKey.fromString(identifiant.toLowerCase(java.util.Locale.ROOT));
-        Biome biome = cle == null ? null : RegistryAccess.registryAccess().getRegistry(RegistryKey.BIOME).get(cle);
+        Biome biome = NomsJeu.biome(identifiant, null, null);
         if (biome == null) {
             throw new IllegalArgumentException("biome « " + identifiant + " » inconnu du jeu");
         }

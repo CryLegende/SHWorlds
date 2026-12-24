@@ -16,7 +16,7 @@
 
 Chaque monde en plus du monde principal est décrit par un fichier `mondes/<nom>.yml` : son générateur, ses règles, son mode de jeu. SHWorlds les charge au démarrage, quand le monde principal naît, avant les plugins qui s'en servent. Les mondes de SuperiorSkyblock2 restent créés par lui.
 
-Prévu pour : **Opale · Lobby** (pas encore installé).
+Utilisé sur : **Opale · Lobby**.
 
 ## Les presets
 

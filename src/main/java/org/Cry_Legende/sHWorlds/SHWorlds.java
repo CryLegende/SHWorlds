@@ -1,6 +1,7 @@
 package org.Cry_Legende.sHWorlds;
 
 import org.Cry_Legende.socle.FichierConfig;
+import org.Cry_Legende.socle.Socle;
 import org.bukkit.Bukkit;
 import org.bukkit.World;
 import org.bukkit.WorldCreator;
@@ -10,8 +11,6 @@ import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.configuration.InvalidConfigurationException;
 import org.bukkit.configuration.file.YamlConfiguration;
 import org.bukkit.generator.ChunkGenerator;
-import org.bukkit.permissions.Permission;
-import org.bukkit.plugin.PluginManager;
 import org.bukkit.plugin.java.JavaPlugin;
 
 import java.io.IOException;
@@ -52,7 +51,7 @@ public final class SHWorlds extends JavaPlugin {
 
     @Override
     public void onEnable() {
-        declarerPermissions();
+        Socle.demarrer(this);
         YamlConfiguration config;
         YamlConfiguration messages;
         try {
@@ -335,16 +334,6 @@ public final class SHWorlds extends JavaPlugin {
 
     void textes(Textes nouveaux) {
         this.textes = nouveaux;
-    }
-
-    /** Un premier chargement à chaud n'enregistre pas les permissions de plugin.yml : elles le sont ici quand il en manque. */
-    private void declarerPermissions() {
-        PluginManager gestion = getServer().getPluginManager();
-        for (Permission permission : getPluginMeta().getPermissions()) {
-            if (gestion.getPermission(permission.getName()) == null) {
-                gestion.addPermission(permission);
-            }
-        }
     }
 
     YamlConfiguration valeursDuJar(String nom) {

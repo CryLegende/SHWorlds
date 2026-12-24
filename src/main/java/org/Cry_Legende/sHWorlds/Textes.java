@@ -1,15 +1,11 @@
 package org.Cry_Legende.sHWorlds;
 
-import net.kyori.adventure.text.Component;
-import net.kyori.adventure.text.serializer.legacy.LegacyComponentSerializer;
+import org.Cry_Legende.socle.Couleurs;
 import org.bukkit.command.CommandSender;
 import org.bukkit.configuration.file.YamlConfiguration;
 
 /** Textes de messages.yml. Une clé absente du fichier du serveur prend le texte du jar ; un texte vide n'est pas envoyé. */
 final class Textes {
-
-    private static final LegacyComponentSerializer LEGACY = LegacyComponentSerializer.builder()
-            .character('&').hexColors().build();
 
     private final YamlConfiguration messages;
 
@@ -37,7 +33,6 @@ final class Textes {
         for (int i = 0; i + 1 < variables.length; i += 2) {
             texte = texte.replace(variables[i], variables[i + 1]);
         }
-        Component composant = LEGACY.deserialize(texte);
-        destinataire.sendMessage(composant);
+        destinataire.sendMessage(Couleurs.composant(texte));
     }
 }
